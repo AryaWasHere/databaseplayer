@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Data Center — Player DB</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="datacenter.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">DC</div>
+        <div class="brand-text">
+          <h1>Data Center</h1>
+          <div class="muted">Player Database</div>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="datacenter.html" class="menu-item active" data-page="home">📡 Data Center</a>
+        <a href="console.html" class="menu-item" data-page="analytics">📊 Job Analytics</a>
+        <a href="players.html" class="menu-item" data-page="players">👥 Players</a>
+        <a href="database.html" class="menu-item" data-page="database">📂 Database Folder</a>
+        <a href="backups.html" class="menu-item" data-page="backups">🗄️ Backups</a>
+      </nav>
+
+      <footer class="sb-foot">v1 • Demo</footer>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Data Center</h2>
+          <div id="page-sub" class="muted">Overview / Player database</div>
+        </div>
+
+        <div class="status">
+          <div class="muted">Data Center Status</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div id="dc-dot" class="dot offline"></div>
+            <div id="dc-status" class="muted">disconnected</div>
+          </div>
+        </div>
+      </header>
+
+      <section id="home-pane" class="pane">
+        <div class="cards">
+          <div class="card">
+            <h3>Total Players</h3>
+            <p id="total-players">0</p>
+          </div>
+          <div class="card">
+            <h3>Total Unique Jobs</h3>
+            <p id="total-jobs">0</p>
+          </div>
+          <div class="card">
+            <h3>Most Popular Job</h3>
+            <p id="top-job">-</p>
+          </div>
+        </div>
+
+        <div class="card big">
+          <h3>Job distribution</h3>
+          <canvas id="homePie"></canvas>
+        </div>
+      </section>
+
+      <section id="controls" class="pane small">
+        <div class="card">
+          <h3>Quick Actions</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="reload" class="btn">Reload</button>
+            <button id="create-sample" class="btn ghost">Create sample row</button>
+            <button id="export-json" class="btn ghost">Export JSON</button>
+          </div>
+          <div class="muted" style="margin-top:10px">API endpoint: <code id="api-url"></code></div>
+        </div>
+      </section>
+
+      <footer style="margin-top:16px" class="muted">Built for demo • Replace API URL in datacenter.js</footer>
+    </main>
+  </div>
+
+  <script src="datacenter.js"></script>
+</body>
+</html>
